@@ -7,7 +7,7 @@ public:
     int myAtoi(string s) {
         int i = 0, sign = 1;
         long res = 0; 
-        // Trim leading spaces
+       
         while (i < s.size() && s[i] == ' ') i++;
         if (i == s.size()) return 0;
 
