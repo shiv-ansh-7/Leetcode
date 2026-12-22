@@ -1,41 +1,86 @@
+/*class Solution {
+public:
+bool  searchrow(vector<vector<int>>& matrix, int target,int row){
+     n = matrix[0].size();
+     int st=0,end=n-1;
+     while(st<=end){
+        int mid =st+(end-st)/2;
+        if(target=matrix[row][mid]){
+            return mid;
+        
+        }else if (target>mid[row][mid]){
+            st=mid+1;
+        }else {
+            end=mid-1;
+        }
+
+     }return false;
+}
+    bool searchMatrix(vector<vector<int>>& matrix, int target) {
+        int m = matrix.size(), n = matrix[0].size();
+        int startrow = 0, endrow = m - 1;
+        while (startrow <= endrow) {
+            int midrow = startrow + (endrow - startrow) / 2;
+            if (target >= matrix[midrow][0] &&
+                target <= matrix[midrow][n - 1]) {
+ return searchrow=(matrix,target,midrow);
+            } else if (target >= matrix[midrow][n - 1])
+                startrow = mid + 1;
+        }
+        else {
+            endrow = mid - 1;
+        }
+    }
+};*/
+
 class Solution {
 public:
-    bool searchMatrix(vector<vector<int>>& matrix, int target) {
-       /* int m=matrix.size();
-        for(int i =0;i<m;i++){
-        int n=matrix[i].size();
+    bool searchrow(vector<vector<int>>& matrix, int target, int row) {
+        int n = matrix[0].size();
 
+        int st = 0, end = n - 1;
 
-            for(int j=0;j<n;j++){
-              if(matrix[i][j]==target){
-                return true;
-              }  else{
-               // return false;
-              }
-            }
-        }return false;
-    }
-};this is not taken because it excced the time limit now we use binary search */
-int m=matrix.size();
-  int n=matrix[0].size();
-  int low =0;
-  int high = m*n-1;
-  while(low<=high){
-    int mid=low+(high-low)/2;
-      int element = matrix[mid / n][mid % n];
+        while (st <= end) {
+            int mid = st + (end - st) / 2;
 
-            if(element == target) {
+            if (target == matrix[row][mid]) {
                 return true;
             }
-            else if(element < target) {
-                low = mid + 1;
+            else if (target > matrix[row][mid]) {
+                st = mid + 1;
             }
             else {
-                high = mid - 1;
+                end = mid - 1;
+            }
+        }
+
+        return false;
+    }
+
+    bool searchMatrix(vector<vector<int>>& matrix, int target) {
+        if (matrix.empty() || matrix[0].empty())
+            return false;
+
+        int m = matrix.size(), n = matrix[0].size();
+
+        int startrow = 0, endrow = m - 1;
+
+        while (startrow <= endrow) {
+            int midrow = startrow + (endrow - startrow) / 2;
+
+            if (target >= matrix[midrow][0] &&
+                target <= matrix[midrow][n - 1]) {
+
+                return searchrow(matrix, target, midrow);
+            }
+            else if (target > matrix[midrow][n - 1]) {
+                startrow = midrow + 1;
+            }
+            else {
+                endrow = midrow - 1;
             }
         }
 
         return false;
     }
 };
-  
