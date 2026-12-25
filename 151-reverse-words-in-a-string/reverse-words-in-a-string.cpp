@@ -9,7 +9,7 @@ public:
         int i=0;
         while(i<n){
             while(i<n && s[i]==' ')i++;
-            if(i==n)break; // to stop index going out of bounds
+            if(i==n)break; 
             while(i<n && s[i]!=' '){
                 s[right++]=s[i++];
             }
